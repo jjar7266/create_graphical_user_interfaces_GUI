@@ -1,0 +1,16 @@
+# =================================================================
+# https://realpython.com
+# Course: Building a Python GUI Application with Tkinter
+# Instructor: Darren Jones (using Python 3.12)
+# Coded by: Jose "Joe" Ruiz (11/2026)
+# repl_example_02.py
+# ==================================================================
+
+# Import modules
+import tkinter as tk
+window = tk.Tk()
+greeting = tk.Label(text="Hello, Tkinter")
+greeting.pack()
+window.mainloop()
+
+
