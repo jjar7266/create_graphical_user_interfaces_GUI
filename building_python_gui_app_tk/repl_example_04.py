@@ -5,8 +5,10 @@
 # Coded by: Jose "Joe" Ruiz (11/2026)
 # repl_example_04.py
 # =============================================================
+# Customize a Label widget's dimensions (in text units) and shorhand colors
 
 import tkinter as tk
+
 window = tk.Tk()
 label = tk.Label(
     text="Hello, Tkinter",

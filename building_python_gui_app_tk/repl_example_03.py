@@ -5,8 +5,11 @@
 # Coded by: Jose "Joe" Ruiz (11/2026)
 # repl_example_03.py
 # =============================================================
+# Style a Tkinter Label widget with custom foreground
+# and background colors
 
 import tkinter as tk
+
 window = tk.Tk()
 label = tk.Label(
     text="Hello, Tkinter",

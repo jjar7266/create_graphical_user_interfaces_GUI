@@ -5,9 +5,11 @@
 # Coded by: Jose "Joe" Ruiz (11/2026)
 # repl_example_02.py
 # ==================================================================
+# Create a basic Tkinter window displaying a simple greeting Label
 
 # Import modules
 import tkinter as tk
+
 window = tk.Tk()
 greeting = tk.Label(text="Hello, Tkinter")
 greeting.pack()

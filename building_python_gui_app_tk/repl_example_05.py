@@ -5,8 +5,11 @@
 # Coded by: Jose "Joe" Ruiz (11/2026)
 # repl_example_05.py
 # =============================================================
+# Create and style a Tkinter Button widget with custom
+# dimensions and colors
 
 import tkinter as tk
+
 window = tk.Tk()
 button = tk.Button(
     text="Click me!",

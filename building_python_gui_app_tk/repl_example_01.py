@@ -5,6 +5,7 @@
 # Coded by: Jose "Joe" Ruiz (11/2026)
 # repl_example_01.py
 # ==================================================================
+# Create a custom Frame container and position a Label inside it with .place()
 
 # Import modules
 import tkinter as tk
