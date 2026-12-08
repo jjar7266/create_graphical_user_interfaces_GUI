@@ -2,7 +2,7 @@
 # https://realpython.com
 # Course: Building a Python GUI Application with Tkinter
 # Instructor: Darren Jones (using Python 3.12)
-# Coded by: Jose "Joe" Ruiz (11/2026)
+# Coded by: Jose "Joe" Ruiz (12/2026)
 # repl_example_07.py
 # =============================================================
 

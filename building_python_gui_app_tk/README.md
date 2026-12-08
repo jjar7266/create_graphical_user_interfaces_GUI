@@ -28,10 +28,17 @@ interactive event handling.
 ```text
 building_python_gui_app_tk/
 │
+├── coding_exercise_01.py   # Dynamic Label greeting window
+├── repl_example_01.py      # Colored Frame and .place() layout
+├── repl_example_02.py      # Basic Tk window and Label
+├── repl_example_03.py      # Label foreground/background colors
+├── repl_example_04.py      # Label dimensions and fg/bg shorthand
+├── repl_example_05.py      # Styled Button widget
+├── repl_example_06.py      # Single-line Entry widget
+├── repl_example_07.py      # Entry.get() with Button callback
+├── repl_example_08.py      # Multiline Text widget & callbacks
 └── README.md
 ```
-
-*(Script files will be added as each lesson is completed.)*
 
 ---
 
