@@ -29,6 +29,8 @@ interactive event handling.
 building_python_gui_app_tk/
 │
 ├── coding_exercise_01.py   # Dynamic Label greeting window
+├── coding_exercise_02.py   # Bordered Frame with Label & Entry
+├── frame_appearance.py     # Frame border relief styles showcase
 ├── repl_example_01.py      # Colored Frame and .place() layout
 ├── repl_example_02.py      # Basic Tk window and Label
 ├── repl_example_03.py      # Label foreground/background colors
@@ -37,6 +39,7 @@ building_python_gui_app_tk/
 ├── repl_example_06.py      # Single-line Entry widget
 ├── repl_example_07.py      # Entry.get() with Button callback
 ├── repl_example_08.py      # Multiline Text widget & callbacks
+├── repl_example_09.py      # Grouping Labels in Frame containers
 └── README.md
 ```
 
