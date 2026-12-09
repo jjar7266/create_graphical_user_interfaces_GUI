@@ -33,9 +33,10 @@ The original Real Python tutorial was written using **PyQt5**, so the scripts in
 | :--- | :--- | :--- |
 | **Package Imports** | `from PyQt5.QtWidgets import ...` | `from PyQt6.QtWidgets import ...` |
 | **`QAction` Location** | `PyQt5.QtWidgets.QAction` | `PyQt6.QtGui.QAction` |
-| **Scoped Enums** | `Qt.AlignHCenter \| Qt.AlignVCenter` | `Qt.AlignmentFlag.AlignHCenter \| Qt.AlignmentFlag.AlignVCenter` |
+| **Scoped Enums** | `Qt.AlignHCenter \| Qt.AlignVCenter`, `Qt.LeftToolBarArea` | `Qt.AlignmentFlag.AlignHCenter \| Qt.AlignmentFlag.AlignVCenter`, `Qt.ToolBarArea.LeftToolBarArea` |
+| **Icons & Resources** | `pyrcc5 -o qrc_resources.py resources.qrc` + `QIcon(":icon.svg")` | Direct loading via `pathlib.Path` (`QIcon(str(RESOURCES_DIR / "icon.svg"))`) since `pyrcc` was removed in PyQt6 |
 | **Event Loop Call** | `sys.exit(app.exec_())` | `sys.exit(app.exec())` |
-| **Attribute Naming** | `self.centralWidget = QLabel(...)` | `self.central_widget = QLabel(...)` *(avoids shadowing `QMainWindow.centralWidget()` in VS Code/Pylance)* |
+| **Attribute & Type Safety** | `self.centralWidget = QLabel(...)`, `menuBar = self.menuBar()` | `self.central_widget = QLabel(...)` and `assert menuBar is not None` for Pylance `standard` type checking |
 
 ---
 
@@ -44,10 +45,25 @@ The original Real Python tutorial was written using **PyQt5**, so the scripts in
 ```text
 python_pyqt_menus_toolbars_status_bars/
 │
-└── README.md
+├── resources/
+│   ├── edit-copy.svg
+│   ├── edit-cut.svg
+│   ├── edit-paste.svg
+│   ├── file-exit.svg
+│   ├── file-new.svg
+│   ├── file-open.svg
+│   ├── file-save.svg
+│   ├── help-content.svg
+│   └── LICENSE.txt
+│
+├── menu_bar_app.py       # Creating a QMenuBar with File, Edit, and Help menus
+├── menu_icon_app.py      # Loading SVG icons into menus via pathlib.Path
+├── README.md
+├── sample_app.py         # Starter QMainWindow application frame
+└── toolbars_app.py       # Adding and docking File, Edit, and Help QToolBars
 ```
 
-*(Scripts and resources will be added here as each lesson section is completed.)*
+*(Additional scripts will be added here as each lesson section is completed.)*
 
 ---
 
@@ -71,7 +87,7 @@ python_pyqt_menus_toolbars_status_bars/
 
 4. Run any Python script in the folder:
    ```powershell
-   python your_script_name.py
+   python menu_icon_app.py
    ```
 
 ---
