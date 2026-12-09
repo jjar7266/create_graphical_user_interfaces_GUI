@@ -20,8 +20,8 @@ interactive event handling.
 - Configuring responsive resizing (`weight`, `minsize`,
   `sticky`, and padding)
 - Handling user events with `command` callbacks and `.bind()`
-- Building interactive mini-apps (temperature converter and
-  simple text editor)
+- Building interactive mini-apps (`temperature_converter.py`
+  and `text_editor.py`) using `tkinter.filedialog`
 
 ---
 
@@ -30,11 +30,16 @@ interactive event handling.
 ```text
 building_python_gui_app_tk/
 │
+├── Apps/
+│   ├── temperature_converter.py            # Fahrenheit-to-Celsius converter app
+│   └── text_editor.py                      # Simple Text Editor with Open/Save As
+│
 ├── Coding_Exercises/
 │   ├── coding_exercise_01.py               # Dynamic Label greeting window
 │   ├── coding_exercise_02.py               # Bordered Frame with Label & Entry
 │   ├── coding_exercise_03.py               # Responsive grid with minsize & sticky
-│   └── coding_exercise_04.py               # Counter app with commands & keypress bind
+│   ├── coding_exercise_04.py               # Counter app with commands & keypress bind
+│   └── coding_exercise_05.py               # Fahrenheit-to-Celsius converter exercise
 │
 ├── REPL_examples/
 │   ├── repl_example_01.py                  # Colored Frame and .place() layout
