@@ -21,6 +21,7 @@ wxPython, Kivy, and other Python-based interface frameworks.
 
 - [Building a Python GUI Application With Tkinter](./building_python_gui_app_tk/)
 - [Build Tic-Tac-Toe in Python With Tkinter](./build_tic_tac_toe_python_tkinter/) — *Maintained in [Python_Game_Development_Courses](https://github.com)*
+- [Build a GUI Calculator With PyQt and Python](./build_gui_calculator_pyqt_python/) — *Maintained in [PyQt_calculator](https://github.com/jjar7266/PyQt_calculator)*
 
 ### 🚧 In Progress
 
@@ -38,6 +39,7 @@ they are completed.
 ```text
 Create_Graphical_User_Interfaces_GUI/
 │
+├── build_gui_calculator_pyqt_python/           # Placeholder linking to external repo
 ├── build_tic_tac_toe_python_tkinter/           # Placeholder linking to external repo
 ├── building_python_gui_app_tk/                 # Tkinter GUI fundamentals & mini-apps
 ├── python_pyqt_menus_toolbars_status_bars/     # PyQt menus, toolbars & status bars
@@ -53,7 +55,7 @@ Create_Graphical_User_Interfaces_GUI/
 This repository is focused on:
 
 - Desktop GUI architecture and design
-- GUI development with Tkinter
+- GUI development with Tkinter and PyQt
 - Widgets, layout managers, and styling
 - Event-driven programming and callbacks
 - Object-Oriented Programming (OOP) for user interfaces
