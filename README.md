@@ -1,11 +1,10 @@
 # 🖥️ Create Graphical User Interfaces (GUI)
 
-[![Sponsor](https://shields.io)](https://github.com/sponsors/jjar7266)
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤️-red)](https://github.com/sponsors/jjar7266)
 
 <a href="https://buymeacoffee.com/jjar7266" target="_blank">
   <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
 </a>
-
 
 A collection of desktop GUI projects created while working through the
 Create Graphical User Interfaces (GUI) learning path and related courses from RealPython.com.
@@ -20,11 +19,12 @@ wxPython, Kivy, and other Python-based interface frameworks.
 
 ### ✅ Completed
 
-*(Projects will be moved here as they are completed.)*
+- [Building a Python GUI Application With Tkinter](./building_python_gui_app_tk/)
+- [Build Tic-Tac-Toe in Python With Tkinter](./build_tic_tac_toe_python_tkinter/) — *Maintained in [Python_Game_Development_Courses](https://github.com)*
 
 ### 🚧 In Progress
 
-- Building a Python GUI Application With Tkinter
+- [Python and PyQt: Creating Menus, Toolbars, and Status Bars](./python_pyqt_menus_toolbars_status_bars/)
 
 ### 🔮 Planned
 
@@ -38,7 +38,9 @@ they are completed.
 ```text
 Create_Graphical_User_Interfaces_GUI/
 │
-├── building_python_gui_app_tk/
+├── build_tic_tac_toe_python_tkinter/           # Placeholder linking to external repo
+├── building_python_gui_app_tk/                 # Tkinter GUI fundamentals & mini-apps
+├── python_pyqt_menus_toolbars_status_bars/     # PyQt menus, toolbars & status bars
 │
 ├── .gitignore
 └── README.md
