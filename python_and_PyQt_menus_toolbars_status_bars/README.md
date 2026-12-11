@@ -59,6 +59,7 @@ python_pyqt_menus_toolbars_status_bars/
 ├── actions_app.py                # Creating QAction items and populating File, Edit, and Help menus
 ├── context_menu_policy_app.py    # Building a right-click context menu via Qt.ContextMenuPolicy
 ├── custom_toolbar_app.py         # Customizing toolbar properties with setMovable(False)
+├── dynamic_menu_app.py           # Populating Open Recent submenu dynamically via aboutToShow & partial
 ├── menu_bar_app.py               # Creating a QMenuBar with File, Edit, and Help menus
 ├── menu_icon_app.py              # Loading SVG icons into menus via pathlib.Path
 ├── README.md
@@ -94,7 +95,7 @@ python_pyqt_menus_toolbars_status_bars/
 
 4. Run any Python script in the folder:
    ```powershell
-   python signals_and_slots_app.py
+   python dynamic_menu_app.py
    ```
 
 ---
@@ -107,4 +108,3 @@ personal learning journey following tutorials by
 
 Code examples have been modernized for **PyQt6** and may include personal
 modifications, refactoring, and extra experimentation beyond the original lesson.
-
