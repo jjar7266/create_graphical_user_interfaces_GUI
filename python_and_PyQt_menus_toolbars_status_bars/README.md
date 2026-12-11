@@ -33,10 +33,10 @@ The original Real Python tutorial was written using **PyQt5**, so the scripts in
 | :--- | :--- | :--- |
 | **Package Imports** | `from PyQt5.QtWidgets import ...` | `from PyQt6.QtWidgets import ...` |
 | **`QAction` Location** | `PyQt5.QtWidgets.QAction` | `PyQt6.QtGui.QAction` |
-| **Scoped Enums** | `Qt.AlignHCenter \| Qt.AlignVCenter`, `Qt.LeftToolBarArea` | `Qt.AlignmentFlag.AlignHCenter \| Qt.AlignmentFlag.AlignVCenter`, `Qt.ToolBarArea.LeftToolBarArea` |
+| **Scoped Enums** | `Qt.AlignHCenter`, `Qt.LeftToolBarArea`, `Qt.NoFocus`, `Qt.Horizontal` | `Qt.AlignmentFlag.AlignHCenter`, `Qt.ToolBarArea.LeftToolBarArea`, `Qt.FocusPolicy.NoFocus`, `Qt.Orientation.Horizontal` |
 | **Icons & Resources** | `pyrcc5 -o qrc_resources.py resources.qrc` + `QIcon(":icon.svg")` | Direct loading via `pathlib.Path` (`QIcon(str(RESOURCES_DIR / "icon.svg"))`) since `pyrcc` was removed in PyQt6 |
 | **Event Loop Call** | `sys.exit(app.exec_())` | `sys.exit(app.exec())` |
-| **Attribute & Type Safety** | `self.centralWidget = QLabel(...)`, `menuBar = self.menuBar()` | `self.central_widget = QLabel(...)` and `assert menuBar is not None` for Pylance `standard` type checking |
+| **Attribute & Type Safety** | `self.centralWidget = QLabel(...)`, `menuBar = self.menuBar()` | `self.central_widget = QLabel(...)` and `assert ... is not None` for Pylance `standard` type checking |
 
 ---
 
@@ -56,11 +56,15 @@ python_pyqt_menus_toolbars_status_bars/
 │   ├── help-content.svg
 │   └── LICENSE.txt
 │
-├── menu_bar_app.py       # Creating a QMenuBar with File, Edit, and Help menus
-├── menu_icon_app.py      # Loading SVG icons into menus via pathlib.Path
+├── actions_app.py                # Creating QAction items and populating File, Edit, and Help menus
+├── custom_toolbar_app.py         # Customizing toolbar properties with setMovable(False)
+├── menu_bar_app.py               # Creating a QMenuBar with File, Edit, and Help menus
+├── menu_icon_app.py              # Loading SVG icons into menus via pathlib.Path
 ├── README.md
-├── sample_app.py         # Starter QMainWindow application frame
-└── toolbars_app.py       # Adding and docking File, Edit, and Help QToolBars
+├── sample_app.py                 # Starter QMainWindow application frame
+├── submenus_and_toolbars_app.py  # Adding Find and Replace submenu and populating toolbars
+├── toolbar_widget_app.py         # Embedding a QSpinBox widget inside the Edit toolbar
+└── toolbars_app.py               # Adding and docking File, Edit, and Help QToolBars
 ```
 
 *(Additional scripts will be added here as each lesson section is completed.)*
@@ -87,7 +91,7 @@ python_pyqt_menus_toolbars_status_bars/
 
 4. Run any Python script in the folder:
    ```powershell
-   python menu_icon_app.py
+   python custom_toolbar_app.py
    ```
 
 ---
