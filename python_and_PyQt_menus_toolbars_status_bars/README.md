@@ -35,7 +35,7 @@ The original Real Python tutorial was written using **PyQt5**, so the scripts in
 | **`QAction` Location** | `PyQt5.QtWidgets.QAction` | `PyQt6.QtGui.QAction` |
 | **Scoped Enums** | `Qt.AlignHCenter`, `Qt.LeftToolBarArea`, `Qt.NoFocus`, `Qt.ActionsContextMenu` | `Qt.AlignmentFlag.AlignHCenter`, `Qt.ToolBarArea.LeftToolBarArea`, `Qt.FocusPolicy.NoFocus`, `Qt.ContextMenuPolicy.ActionsContextMenu` |
 | **Icons & Resources** | `pyrcc5 -o qrc_resources.py resources.qrc` + `QIcon(":icon.svg")` | Direct loading via `pathlib.Path` (`QIcon(str(RESOURCES_DIR / "icon.svg"))`) since `pyrcc` was removed in PyQt6 |
-| **Event Loop Call** | `sys.exit(app.exec_())` | `sys.exit(app.exec())` |
+| **Event Loop & Menus** | `app.exec_()`, `menu.exec_(...)` | `app.exec()`, `menu.exec(...)` |
 | **Attribute & Type Safety** | `self.centralWidget = QLabel(...)`, `menuBar = self.menuBar()` | `self.central_widget = QLabel(...)` and `assert ... is not None` for Pylance `standard` type checking |
 
 ---
@@ -64,6 +64,7 @@ python_pyqt_menus_toolbars_status_bars/
 ├── README.md
 ├── sample_app.py                 # Starter QMainWindow application frame
 ├── separators_app.py             # Organizing menus and toolbars with addSeparator()
+├── signals_and_slots_app.py      # Context menus with separators and connecting action signals & slots
 ├── submenus_and_toolbars_app.py  # Adding Find and Replace submenu and populating toolbars
 ├── toolbar_widget_app.py         # Embedding a QSpinBox widget inside the Edit toolbar
 └── toolbars_app.py               # Adding and docking File, Edit, and Help QToolBars
@@ -93,7 +94,7 @@ python_pyqt_menus_toolbars_status_bars/
 
 4. Run any Python script in the folder:
    ```powershell
-   python context_menu_policy_app.py
+   python signals_and_slots_app.py
    ```
 
 ---
@@ -106,3 +107,4 @@ personal learning journey following tutorials by
 
 Code examples have been modernized for **PyQt6** and may include personal
 modifications, refactoring, and extra experimentation beyond the original lesson.
+
