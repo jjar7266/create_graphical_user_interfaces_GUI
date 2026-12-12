@@ -33,7 +33,7 @@ The original Real Python tutorial was written using **PyQt5**, so the scripts in
 | :--- | :--- | :--- |
 | **Package Imports** | `from PyQt5.QtWidgets import ...` | `from PyQt6.QtWidgets import ...` |
 | **`QAction` Location** | `PyQt5.QtWidgets.QAction` | `PyQt6.QtGui.QAction` |
-| **Scoped Enums** | `Qt.AlignHCenter`, `Qt.LeftToolBarArea`, `Qt.NoFocus`, `Qt.ActionsContextMenu` | `Qt.AlignmentFlag.AlignHCenter`, `Qt.ToolBarArea.LeftToolBarArea`, `Qt.FocusPolicy.NoFocus`, `Qt.ContextMenuPolicy.ActionsContextMenu` |
+| **Scoped Enums** | `Qt.AlignHCenter`, `Qt.LeftToolBarArea`, `Qt.NoFocus`, `Qt.ActionsContextMenu`, `QKeySequence.Copy` | `Qt.AlignmentFlag.AlignHCenter`, `Qt.ToolBarArea.LeftToolBarArea`, `Qt.FocusPolicy.NoFocus`, `Qt.ContextMenuPolicy.ActionsContextMenu`, `QKeySequence.StandardKey.Copy` |
 | **Icons & Resources** | `pyrcc5 -o qrc_resources.py resources.qrc` + `QIcon(":icon.svg")` | Direct loading via `pathlib.Path` (`QIcon(str(RESOURCES_DIR / "icon.svg"))`) since `pyrcc` was removed in PyQt6 |
 | **Event Loop & Menus** | `app.exec_()`, `menu.exec_(...)` | `app.exec()`, `menu.exec(...)` |
 | **Attribute & Type Safety** | `self.centralWidget = QLabel(...)`, `menuBar = self.menuBar()` | `self.central_widget = QLabel(...)` and `assert ... is not None` for Pylance `standard` type checking |
@@ -65,6 +65,7 @@ python_pyqt_menus_toolbars_status_bars/
 ├── README.md
 ├── sample_app.py                 # Starter QMainWindow application frame
 ├── separators_app.py             # Organizing menus and toolbars with addSeparator()
+├── shortcuts_app.py              # Defining string and QKeySequence.StandardKey keyboard shortcuts
 ├── signals_and_slots_app.py      # Context menus with separators and connecting action signals & slots
 ├── submenus_and_toolbars_app.py  # Adding Find and Replace submenu and populating toolbars
 ├── toolbar_widget_app.py         # Embedding a QSpinBox widget inside the Edit toolbar
@@ -95,7 +96,7 @@ python_pyqt_menus_toolbars_status_bars/
 
 4. Run any Python script in the folder:
    ```powershell
-   python dynamic_menu_app.py
+   python shortcuts_app.py
    ```
 
 ---
