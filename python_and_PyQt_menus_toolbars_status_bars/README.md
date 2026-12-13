@@ -1,8 +1,11 @@
 # 🧩 Python and PyQt: Creating Menus, Toolbars, and Status Bars
 
-![Status](https://shields.io)
-![Python](https://shields.io)
-![PyQt6](https://shields.io)
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤️-red)](https://github.com/sponsors/jjar7266)
+
+<a href="https://buymeacoffee.com/jjar7266" target="_blank">
+  <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
+</a>
+
 
 A desktop GUI project built while working through the
 **Python and PyQt: Creating Menus, Toolbars, and Status Bars** tutorial
