@@ -1,5 +1,9 @@
 # 🧩 Python and PyQt: Creating Menus, Toolbars, and Status Bars
 
+![Status](https://shields.io)
+![Python](https://shields.io)
+![PyQt6](https://shields.io)
+
 A desktop GUI project built while working through the
 **Python and PyQt: Creating Menus, Toolbars, and Status Bars** tutorial
 by Leodanis Pozo Ramos on RealPython.com.
@@ -21,7 +25,7 @@ shortcuts, and status bars.
 - Populating menus dynamically at runtime
 - Defining keyboard shortcuts with key sequences and accelerators
 - Creating status bars with temporary and permanent messages
-- Adding help tips to user actions
+- Adding help tips (`setStatusTip` and `setToolTip`) to user actions
 
 ---
 
@@ -56,24 +60,23 @@ python_pyqt_menus_toolbars_status_bars/
 │   ├── help-content.svg
 │   └── LICENSE.txt
 │
-├── actions_app.py                # Creating QAction items and populating File, Edit, and Help menus
-├── context_menu_policy_app.py    # Building a right-click context menu via Qt.ContextMenuPolicy
-├── custom_toolbar_app.py         # Customizing toolbar properties with setMovable(False)
-├── dynamic_menu_app.py           # Populating Open Recent submenu dynamically via aboutToShow & partial
-├── menu_bar_app.py               # Creating a QMenuBar with File, Edit, and Help menus
-├── menu_icon_app.py              # Loading SVG icons into menus via pathlib.Path
+├── actions_app.py                  # Creating QAction items and populating File, Edit, and Help menus
+├── complete_menus_toolbars_app.py  # Full application with permanent status bar widget and action help tips
+├── context_menu_policy_app.py      # Building a right-click context menu via Qt.ContextMenuPolicy
+├── custom_toolbar_app.py           # Customizing toolbar properties with setMovable(False)
+├── dynamic_menu_app.py             # Populating Open Recent submenu dynamically via aboutToShow & partial
+├── menu_bar_app.py                 # Creating a QMenuBar with File, Edit, and Help menus
+├── menu_icon_app.py                # Loading SVG icons into menus via pathlib.Path
 ├── README.md
-├── sample_app.py                 # Starter QMainWindow application frame
-├── separators_app.py             # Organizing menus and toolbars with addSeparator()
-├── shortcuts_app.py              # Defining string and QKeySequence.StandardKey keyboard shortcuts
-├── signals_and_slots_app.py      # Context menus with separators and connecting action signals & slots
-├── status_bar_app.py             # Creating a QStatusBar and showing temporary status messages
-├── submenus_and_toolbars_app.py  # Adding Find and Replace submenu and populating toolbars
-├── toolbar_widget_app.py         # Embedding a QSpinBox widget inside the Edit toolbar
-└── toolbars_app.py               # Adding and docking File, Edit, and Help QToolBars
+├── sample_app.py                   # Starter QMainWindow application frame
+├── separators_app.py               # Organizing menus and toolbars with addSeparator()
+├── shortcuts_app.py                # Defining string and QKeySequence.StandardKey keyboard shortcuts
+├── signals_and_slots_app.py        # Context menus with separators and connecting action signals & slots
+├── status_bar_app.py               # Creating a QStatusBar and showing temporary status messages
+├── submenus_and_toolbars_app.py    # Adding Find and Replace submenu and populating toolbars
+├── toolbar_widget_app.py           # Embedding a QSpinBox widget inside the Edit toolbar
+└── toolbars_app.py                 # Adding and docking File, Edit, and Help QToolBars
 ```
-
-*(Additional scripts will be added here as each lesson section is completed.)*
 
 ---
 
@@ -95,9 +98,9 @@ python_pyqt_menus_toolbars_status_bars/
    uv pip install pyqt6
    ```
 
-4. Run any Python script in the folder:
+4. Run the completed application:
    ```powershell
-   python status_bar_app.py
+   python complete_menus_toolbars_app.py
    ```
 
 ---

@@ -21,11 +21,13 @@ wxPython, Kivy, and other Python-based interface frameworks.
 
 - [Building a Python GUI Application With Tkinter](./building_python_gui_app_tk/)
 - [Build Tic-Tac-Toe in Python With Tkinter](./build_tic_tac_toe_python_tkinter/) — *Maintained in [Python_Game_Development_Courses](https://github.com)*
-- [Build a GUI Calculator With PyQt and Python](./build_gui_calculator_pyqt_python/) — *Maintained in [PyQt_calculator](https://github.com/jjar7266/PyQt_calculator)*
+- [Build a GUI Calculator With PyQt and Python](./build_gui_calculator_pyqt_python/) — *Maintained in [PyQt_calculator](https://github.com)*
+- [Python and PyQt: Creating Menus, Toolbars, and Status Bars](./python_pyqt_menus_toolbars_status_bars/)
 
 ### 🚧 In Progress
 
-- [Python and PyQt: Creating Menus, Toolbars, and Status Bars](./python_pyqt_menus_toolbars_status_bars/)
+- *Ready for the next Real Python GUI course!*
+
 
 ### 🔮 Planned
 
