@@ -10,6 +10,8 @@ A desktop GUI project built while working through the
 **Creating PyQt Layouts for GUI Applications** video course
 by Christian Koch on RealPython.com (12 Lessons, 1h 9m).
 
+✅ **Course Status: Completed (12/2026)**
+
 This project explores how to arrange widgets cleanly and responsively in
 PyQt6 using horizontal, vertical, grid, form, nested, stacked, and tabbed layouts.
 
@@ -23,7 +25,9 @@ PyQt6 using horizontal, vertical, grid, form, nested, stacked, and tabbed layout
 - Arranging input fields with form layouts (`QFormLayout`)
 - Controlling spacing, margins, and stretch factors
 - Nesting multiple layouts inside a single window or dialog
-- Building multipage interfaces with `QStackedLayout` and `QTabWidget`
+- Building multipage interfaces with `QStackedLayout`
+- Building tabbed interfaces with `QTabWidget`
+- Organizing complex user interfaces into reusable layout structures
 
 ---
 
@@ -44,44 +48,66 @@ The course videos demonstrate **PyQt5**, so the scripts in this folder have been
 ```text
 creating_pyqt_layouts_gui_apps/
 │
-├── advanced_grid_layout_app.py  # Spanning rows and columns in QGridLayout
-├── box_layout_spacing_app.py    # Comparing addStretch(), addSpacing(), and insertSpacing() in QVBoxLayout
-├── form_layout_app.py           # Building two-column label-and-field forms with QFormLayout
-├── grid_layout_app.py           # Arranging widgets in a 3x3 row-column grid using QGridLayout
-├── grid_layout_spacing_app.py   # Controlling horizontal and vertical spacing in QGridLayout
-├── horizontal_layout_app.py     # Arranging buttons horizontally with stretch factors using QHBoxLayout
-├── nesting_layout_app.py        # Nesting QFormLayout and QVBoxLayout inside an outer QVBoxLayout
-├── qstacked_layout_app.py       # Switching between multipage QFormLayout views via QComboBox
+├── advanced_grid_layout_app.py      # Spanning rows and columns in QGridLayout
+├── box_layout_spacing_app.py        # Comparing addStretch(), addSpacing(), and insertSpacing() in QVBoxLayout
+├── form_layout_app.py               # Building two-column label-and-field forms with QFormLayout
+├── grid_layout_app.py               # Arranging widgets in a 3x3 row-column grid using QGridLayout
+├── grid_layout_spacing_app.py       # Controlling horizontal and vertical spacing in QGridLayout
+├── horizontal_layout_app.py         # Arranging buttons horizontally with stretch factors using QHBoxLayout
+├── nesting_layout_app.py            # Nesting QFormLayout and QVBoxLayout inside an outer QVBoxLayout
+├── qstacked_layout_app.py           # Switching between multipage QFormLayout views via QComboBox
+├── qtab_layout_app.py               # Building a multipage tabbed interface with QTabWidget
 ├── README.md
-└── vertical_layout_app.py       # Stacking buttons vertically using QVBoxLayout
+└── vertical_layout_app.py           # Stacking buttons vertically using QVBoxLayout
 ```
 
-*(Additional scripts will be added here as each lesson is completed.)*
+---
+
+## ✅ Course Completion Summary
+
+Completed all lessons in **Creating PyQt Layouts for GUI Applications**:
+
+- QHBoxLayout
+- QVBoxLayout
+- QGridLayout
+- Advanced Grid Layouts
+- QFormLayout
+- Layout Spacing and Stretch Factors
+- Nested Layouts
+- QStackedLayout
+- QTabWidget
+- Layout Organization Best Practices
+
+All examples were tested and modernized for **PyQt6**.
 
 ---
 
 ## 🚀 How to Run
 
 1. Navigate into the project directory:
-   ```powershell
-   cd creating_pyqt_layouts_gui_apps
-   ```
+
+```powershell
+cd creating_pyqt_layouts_gui_apps
+```
 
 2. Create and activate a virtual environment:
-   ```powershell
-   uv venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+
+```powershell
+uv venv
+.\.venv\Scripts\Activate.ps1
+```
 
 3. Install PyQt6:
-   ```powershell
-   uv pip install pyqt6
-   ```
+
+```powershell
+uv pip install pyqt6
+```
 
 4. Run any Python script in the folder:
-   ```powershell
-   python qstacked_layout_app.py
-   ```
+
+```powershell
+python qtab_layout_app.py
+```
 
 ---
 
@@ -89,7 +115,7 @@ creating_pyqt_layouts_gui_apps/
 
 This project was created by **Jose "Joe" Ruiz** as part of a
 personal learning journey following courses by
-**Christian Koch** on [RealPython.com](https://realpython.com).
+**Christian Koch** on RealPython.com.
 
 Code examples have been modernized for **PyQt6** and may include personal
-modifications, refactoring, and extra experimentation beyond the original lesson.
+modifications, refactoring, and extra experimentation beyond the original lessons.
