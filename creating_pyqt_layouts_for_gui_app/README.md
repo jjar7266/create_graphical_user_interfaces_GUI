@@ -50,6 +50,8 @@ creating_pyqt_layouts_gui_apps/
 ├── grid_layout_app.py           # Arranging widgets in a 3x3 row-column grid using QGridLayout
 ├── grid_layout_spacing_app.py   # Controlling horizontal and vertical spacing in QGridLayout
 ├── horizontal_layout_app.py     # Arranging buttons horizontally with stretch factors using QHBoxLayout
+├── nesting_layout_app.py        # Nesting QFormLayout and QVBoxLayout inside an outer QVBoxLayout
+├── qstacked_layout_app.py       # Switching between multipage QFormLayout views via QComboBox
 ├── README.md
 └── vertical_layout_app.py       # Stacking buttons vertically using QVBoxLayout
 ```
@@ -78,7 +80,7 @@ creating_pyqt_layouts_gui_apps/
 
 4. Run any Python script in the folder:
    ```powershell
-   python grid_layout_spacing_app.py
+   python qstacked_layout_app.py
    ```
 
 ---
