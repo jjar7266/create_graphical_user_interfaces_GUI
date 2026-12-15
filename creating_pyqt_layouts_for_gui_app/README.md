@@ -6,6 +6,7 @@
   <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
 </a>
 
+
 A desktop GUI project built while working through the
 **Creating PyQt Layouts for GUI Applications** video course
 by Christian Koch on RealPython.com (12 Lessons, 1h 9m).
@@ -29,7 +30,7 @@ PyQt6 using horizontal, vertical, grid, form, nested, stacked, and tabbed layout
 
 ## 🔄 Modernizing from PyQt5 to PyQt6
 
-If the course videos demonstrate **PyQt5**, scripts in this folder are modernized to **PyQt6**:
+The course videos demonstrate **PyQt5**, so the scripts in this folder have been modernized to **PyQt6**:
 
 | Area | Course Video (`PyQt5`) | Modernized Code (`PyQt6`) |
 | :--- | :--- | :--- |
@@ -44,10 +45,13 @@ If the course videos demonstrate **PyQt5**, scripts in this folder are modernize
 ```text
 creating_pyqt_layouts_gui_apps/
 │
-└── README.md
+├── grid_layout_app.py        # Arranging widgets in a 3x3 row-column grid using QGridLayout
+├── horizontal_layout_app.py  # Arranging buttons horizontally with stretch factors using QHBoxLayout
+├── README.md
+└── vertical_layout_app.py    # Stacking buttons vertically using QVBoxLayout
 ```
 
-*(Scripts will be added here as each lesson is completed.)*
+*(Additional scripts will be added here as each lesson is completed.)*
 
 ---
 
@@ -71,7 +75,7 @@ creating_pyqt_layouts_gui_apps/
 
 4. Run any Python script in the folder:
    ```powershell
-   python your_script_name.py
+   python grid_layout_app.py
    ```
 
 ---
