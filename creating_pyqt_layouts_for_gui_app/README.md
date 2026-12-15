@@ -6,7 +6,6 @@
   <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
 </a>
 
-
 A desktop GUI project built while working through the
 **Creating PyQt Layouts for GUI Applications** video course
 by Christian Koch on RealPython.com (12 Lessons, 1h 9m).
@@ -45,10 +44,14 @@ The course videos demonstrate **PyQt5**, so the scripts in this folder have been
 ```text
 creating_pyqt_layouts_gui_apps/
 │
-├── grid_layout_app.py        # Arranging widgets in a 3x3 row-column grid using QGridLayout
-├── horizontal_layout_app.py  # Arranging buttons horizontally with stretch factors using QHBoxLayout
+├── advanced_grid_layout_app.py  # Spanning rows and columns in QGridLayout
+├── box_layout_spacing_app.py    # Comparing addStretch(), addSpacing(), and insertSpacing() in QVBoxLayout
+├── form_layout_app.py           # Building two-column label-and-field forms with QFormLayout
+├── grid_layout_app.py           # Arranging widgets in a 3x3 row-column grid using QGridLayout
+├── grid_layout_spacing_app.py   # Controlling horizontal and vertical spacing in QGridLayout
+├── horizontal_layout_app.py     # Arranging buttons horizontally with stretch factors using QHBoxLayout
 ├── README.md
-└── vertical_layout_app.py    # Stacking buttons vertically using QVBoxLayout
+└── vertical_layout_app.py       # Stacking buttons vertically using QVBoxLayout
 ```
 
 *(Additional scripts will be added here as each lesson is completed.)*
@@ -75,7 +78,7 @@ creating_pyqt_layouts_gui_apps/
 
 4. Run any Python script in the folder:
    ```powershell
-   python grid_layout_app.py
+   python grid_layout_spacing_app.py
    ```
 
 ---
