@@ -1,0 +1,28 @@
+# Local session notes
+save_point.md
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# SQLite databases & temporary files
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# VS Code & OS files
+.vscode/
+.DS_Store
+Thumbs.db
