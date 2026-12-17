@@ -7,12 +7,14 @@ adapted for **PyQt6**.
 ## Project Structure
 
 ```text
-handling_sql_databases_with_pyqt_the_basics/
-├── utils/                  # Database connection helpers & path utilities
+handling_sql_databases_with_pyqt_basics/
+├── REPL_examples/
+│   ├── REPL_01.py          # Creating a default SQLite connection
+│   ├── REPL_02.py          # Handling and retrieving multiple named connections
+│   ├── REPL_03.py          # Checking SQL drivers and opening connections
+│   └── REPL_04.py          # Navigating query records (.next, .previous, .value)
 ├── 01_connection_gui.py    # GUI app demonstrating QSqlDatabase & error dialogs
-├── REPL_01.py              # Creating a default SQLite connection
-├── REPL_02.py              # Handling and retrieving multiple named connections
-├── REPL_03.py              # Checking SQL drivers and opening connections
+├── 02_queries.py           # Creating tables and inserting data with placeholders
 ├── .gitignore              # Git ignore rules (excludes .venv, *.sqlite, save_point.md)
 └── README.md               # Project overview and setup instructions
 ```
@@ -40,11 +42,11 @@ handling_sql_databases_with_pyqt_the_basics/
   - [x] Handling Multiple Connections
   - [x] Using Different SQL Drivers
   - [x] Opening a Database Connection
-- [ ] **Running SQL Queries With PyQt**
-  - [ ] Executing Static SQL Queries
-  - [ ] Executing Dynamic Queries: String Formatting
-  - [ ] Executing Dynamic Queries: Placeholder Parameters
-  - [ ] Navigating the Records in a Query
+- [x] **Running SQL Queries With PyQt**
+  - [x] Executing Static SQL Queries
+  - [x] Executing Dynamic Queries: String Formatting
+  - [x] Executing Dynamic Queries: Placeholder Parameters
+  - [x] Navigating the Records in a Query
 - [ ] **Closing and Removing Database Connections**
 - [ ] **Displaying and Editing Data With PyQt**
   - [ ] Understanding PyQt's Model-View Architecture
