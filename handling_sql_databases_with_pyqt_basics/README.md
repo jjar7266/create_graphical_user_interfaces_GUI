@@ -8,9 +8,13 @@ adapted for **PyQt6**.
 
 ```text
 handling_sql_databases_with_pyqt_the_basics/
-├── utils/              # Database connection helpers & path utilities
-├── .gitignore          # Git ignore rules (excludes .venv, *.sqlite, save_point.md)
-└── README.md           # Project overview and setup instructions
+├── utils/                  # Database connection helpers & path utilities
+├── 01_connection_gui.py    # GUI app demonstrating QSqlDatabase & error dialogs
+├── REPL_01.py              # Creating a default SQLite connection
+├── REPL_02.py              # Handling and retrieving multiple named connections
+├── REPL_03.py              # Checking SQL drivers and opening connections
+├── .gitignore              # Git ignore rules (excludes .venv, *.sqlite, save_point.md)
+└── README.md               # Project overview and setup instructions
 ```
 
 ## Setup & Running Scripts
@@ -31,11 +35,11 @@ handling_sql_databases_with_pyqt_the_basics/
 
 ## Tutorial Outline
 
-- [ ] **Connecting PyQt to an SQL Database**
-  - [ ] Creating a Database Connection
-  - [ ] Handling Multiple Connections
-  - [ ] Using Different SQL Drivers
-  - [ ] Opening a Database Connection
+- [x] **Connecting PyQt to an SQL Database**
+  - [x] Creating a Database Connection
+  - [x] Handling Multiple Connections
+  - [x] Using Different SQL Drivers
+  - [x] Opening a Database Connection
 - [ ] **Running SQL Queries With PyQt**
   - [ ] Executing Static SQL Queries
   - [ ] Executing Dynamic Queries: String Formatting
