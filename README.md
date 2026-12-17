@@ -6,13 +6,6 @@
   <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
 </a>
 
-A collection of desktop GUI projects created while working through the
-Create Graphical User Interfaces (GUI) learning path and related courses from RealPython.com.
-
-This repository serves as a personal learning journal documenting my progress
-through various Python GUI development topics including Tkinter, PyQt,
-wxPython, Kivy, and other Python-based interface frameworks.
-
 ---
 
 📚 Courses and Projects
@@ -24,6 +17,7 @@ wxPython, Kivy, and other Python-based interface frameworks.
 - Build Tic-Tac-Toe in Python With Tkinter — *Maintained in Python_Game_Development_Courses*
 - Build a GUI Calculator With PyQt and Python — *Maintained in PyQt_calculator*
 - Python and PyQt: Creating Menus, Toolbars, and Status Bars
+- Handling SQL Databases With PyQt: The Basics
 
 🚧 In Progress
 
@@ -41,11 +35,12 @@ they are completed.
 ```text
 Create_Graphical_User_Interfaces_GUI/
 │
-├── build_gui_calculator_pyqt_python/ # Placeholder linking to external repo
-├── build_tic_tac_toe_python_tkinter/ # Placeholder linking to external repo
-├── building_python_gui_app_tk/ # Tkinter GUI fundamentals & mini-apps
-├── creating_pyqt_layouts_gui_apps/ # PyQt layout managers and interface organization
-├── python_pyqt_menus_toolbars_status_bars/ # PyQt menus, toolbars & status bars
+├── build_gui_calculator_pyqt_python/            # Placeholder linking to external repo
+├── build_tic_tac_toe_python_tkinter/            # Placeholder linking to external repo
+├── building_python_gui_app_tk/                  # Tkinter GUI fundamentals & mini-apps
+├── creating_pyqt_layouts_gui_apps/              # PyQt layout managers and interface organization
+├── handling_sql_databases_with_pyqt_basics/     # PyQt6 & SQLite database connections, queries & Model-View
+├── python_pyqt_menus_toolbars_status_bars/      # PyQt menus, toolbars & status bars
 │
 ├── .gitignore
 └── README.md
