@@ -16,6 +16,7 @@ handling_sql_databases_with_pyqt_basics/
 │   └── REPL_05.py          # Closing and removing database connections
 ├── 01_connection_gui.py    # GUI app demonstrating QSqlDatabase & error dialogs
 ├── 02_queries.py           # Creating tables and inserting data with placeholders
+├── 03_table_widget.py      # Displaying SQLite contacts in a QTableWidget GUI
 ├── .gitignore              # Git ignore rules (excludes .venv, *.sqlite, save_point.md)
 └── README.md               # Project overview and setup instructions
 ```
@@ -50,8 +51,8 @@ handling_sql_databases_with_pyqt_basics/
   - [x] Navigating the Records in a Query
 - [x] **Closing and Removing Database Connections**
 - [ ] **Displaying and Editing Data With PyQt**
-  - [ ] Understanding PyQt's Model-View Architecture
-  - [ ] Using Standard Widget Classes
+  - [x] Understanding PyQt's Model-View Architecture
+  - [x] Using Standard Widget Classes
   - [ ] Using View and Model Classes
 - [ ] **Using SQL Databases in PyQt: Best Practices**
 
