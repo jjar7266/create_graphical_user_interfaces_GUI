@@ -12,7 +12,8 @@ handling_sql_databases_with_pyqt_basics/
 │   ├── REPL_01.py          # Creating a default SQLite connection
 │   ├── REPL_02.py          # Handling and retrieving multiple named connections
 │   ├── REPL_03.py          # Checking SQL drivers and opening connections
-│   └── REPL_04.py          # Navigating query records (.next, .previous, .value)
+│   ├── REPL_04.py          # Navigating query records (.next, .previous, .value)
+│   └── REPL_05.py          # Closing and removing database connections
 ├── 01_connection_gui.py    # GUI app demonstrating QSqlDatabase & error dialogs
 ├── 02_queries.py           # Creating tables and inserting data with placeholders
 ├── .gitignore              # Git ignore rules (excludes .venv, *.sqlite, save_point.md)
@@ -47,7 +48,7 @@ handling_sql_databases_with_pyqt_basics/
   - [x] Executing Dynamic Queries: String Formatting
   - [x] Executing Dynamic Queries: Placeholder Parameters
   - [x] Navigating the Records in a Query
-- [ ] **Closing and Removing Database Connections**
+- [x] **Closing and Removing Database Connections**
 - [ ] **Displaying and Editing Data With PyQt**
   - [ ] Understanding PyQt's Model-View Architecture
   - [ ] Using Standard Widget Classes

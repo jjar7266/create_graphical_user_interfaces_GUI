@@ -12,8 +12,8 @@ from pathlib import Path
 from PyQt6.QtCore import QCoreApplication
 from PyQt6.QtSql import QSqlDatabase
 
-# Define project root path so contacts.sqlite stays in this folder
-ROOT_DIR = Path(__file__).resolve().parent
+# Point to the main project root (one level above REPL_examples/)
+ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "contacts.sqlite"
 
 app = QCoreApplication(sys.argv)
