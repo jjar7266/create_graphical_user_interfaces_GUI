@@ -1,0 +1,11 @@
+# Session save points
+save_point.md
+
+# Qt Designer backup and autosave files
+*.ui~
+*.autosave
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
