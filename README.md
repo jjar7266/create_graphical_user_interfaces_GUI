@@ -18,6 +18,7 @@
 - Build a GUI Calculator With PyQt and Python — *Maintained in PyQt_calculator*
 - Python and PyQt: Creating Menus, Toolbars, and Status Bars
 - Handling SQL Databases With PyQt: The Basics
+- Qt Designer and Python: Build Your GUI Applications Faster
 
 🚧 In Progress
 
@@ -32,19 +33,18 @@ they are completed.
 
 🖥️ Repository Structure
 
-```text
-Create_Graphical_User_Interfaces_GUI/
-│
-├── build_gui_calculator_pyqt_python/            # Placeholder linking to external repo
-├── build_tic_tac_toe_python_tkinter/            # Placeholder linking to external repo
-├── building_python_gui_app_tk/                  # Tkinter GUI fundamentals & mini-apps
-├── creating_pyqt_layouts_gui_apps/              # PyQt layout managers and interface organization
-├── handling_sql_databases_with_pyqt_basics/     # PyQt6 & SQLite database connections, queries & Model-View
-├── python_pyqt_menus_toolbars_status_bars/      # PyQt menus, toolbars & status bars
-│
-├── .gitignore
-└── README.md
-```
+    Create_Graphical_User_Interfaces_GUI/
+    │
+    ├── build_gui_calculator_pyqt_python/              # Placeholder linking to external repo
+    ├── build_tic_tac_toe_python_tkinter/              # Placeholder linking to external repo
+    ├── building_python_gui_app_tk/                    # Tkinter GUI fundamentals & mini-apps
+    ├── creating_pyqt_layouts_gui_apps/                # PyQt layout managers and interface organization
+    ├── handling_sql_databases_with_pyqt_basics/       # PyQt6 & SQLite database connections, queries & Model-View
+    ├── python_pyqt_menus_toolbars_status_bars/        # PyQt menus, toolbars & status bars
+    ├── qt_designer_and_python_build_gui_app_faster/   # Qt Designer Sample Editor & Calculator PyQt6 apps
+    │
+    ├── .gitignore
+    └── README.md
 
 ---
 
