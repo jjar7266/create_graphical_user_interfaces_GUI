@@ -1,4 +1,3 @@
-markdown
 # Qt Designer and Python: Build Your GUI Applications Faster
 
 Practice project and code examples for the Real Python tutorial
@@ -25,26 +24,34 @@ by Leodanis Pozo Ramos.
 
 4. Compile `.ui` files to Python modules using `pyuic6`:
    ```powershell
-   pyuic6 -x ui/main_window.ui -o main_window_ui.py
+   pyuic6 -o main_window_ui.py ui/main_window.ui
+   pyuic6 -o calculator_ui.py ui/calculator.ui
+   ```
+
+5. Run the applications:
+   ```powershell
+   python app.py
+   python calculator_app.py
    ```
 
 ## Project Structure
 
-- `ui/` - Raw `.ui` XML layout files created in Qt Designer (`main_window.ui` and `find_replace.ui`)
+- `ui/` - Raw `.ui` XML layout files (`main_window.ui`, `find_replace.ui`, and `calculator.ui`)
 - `ui/resources/` - Menu and toolbar PNG icons (along with `LICENSE.txt`)
-- `main_window_ui.py` - Compiled main window UI module generated via `pyuic6` *(next step)*
-- `app.py` - Main PyQt6 application integrating the main window and dynamic dialog *(next step)*
-- `reference_notes.md` - Step-by-step Qt Designer reference notes and progress checklist
+- `main_window_ui.py` - Compiled Sample Editor main window UI module generated via `pyuic6`
+- `app.py` - Sample Editor PyQt6 application integrating `Ui_MainWindow` and dynamically loaded `find_replace.ui`
+- `calculator_ui.py` - Compiled Calculator UI module demonstrating compound layouts (`QGridLayout` inside `QVBoxLayout`)
+- `calculator_app.py` - Calculator PyQt6 application wiring button signals to expression evaluation
 - `save_point.md` - Local learning progress and session notes (excluded from Git tracking)
 
-## Current Progress
+## Completed Milestones
 
 - [x] Set up `uv` virtual environment and install `PyQt6`
-- [x] Design `ui/main_window.ui` in Qt Designer (menus, toolbar, central `QTextEdit`, status bar)
-- [x] Copy icon assets into `ui/resources/` and assign action icons
-- [x] Design `ui/find_replace.ui` in Qt Designer (grid/vertical/horizontal layouts, `Cancel` signal/slot, tab order, buddies)
-- [ ] Compile `ui/main_window.ui` to `main_window_ui.py` with `pyuic6`
-- [ ] Load `ui/find_replace.ui` dynamically and wire up actions in `app.py`
+- [x] Build `ui/main_window.ui` (File/Open Recent/Edit/Help menus, toolbar, central `QTextEdit`, status bar)
+- [x] Assign action icons from `ui/resources/`
+- [x] Build `ui/find_replace.ui` (grid/vertical/horizontal layouts, `Cancel` signal/slot, tab order, buddies)
+- [x] Compile `ui/main_window.ui` to `main_window_ui.py` and wire up `app.py`
+- [x] Build compound-layout practice `ui/calculator.ui`, compile `calculator_ui.py`, and wire up `calculator_app.py`
 
 ## Learning Approach & Repository Purpose
 
@@ -106,4 +113,3 @@ developing future GUI applications.
 The emphasis is on understanding, experimentation, and
 long-term knowledge retention rather than simply completing
 the tutorial.
-Use code with caution.
