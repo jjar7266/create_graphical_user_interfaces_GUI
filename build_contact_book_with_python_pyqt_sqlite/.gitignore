@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local session notes
+save_point.md
+
+# SQLite database files created during testing
+*.sqlite
+*.sqlite3
+*.db
