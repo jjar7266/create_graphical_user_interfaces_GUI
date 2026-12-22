@@ -38,5 +38,5 @@ by Leodanis Pozo Ramos.
 - [x] Using QThread vs Python's threading
 - [x] Using QThread to Prevent Freezing GUIs (Worker, Passing Data, Stopping Early)
 - [x] Reusing Threads: QRunnable and QThreadPool
-- [ ] Communicating With Worker QThreads (Signals/Slots, Sharing Data, QMutex)
-- [ ] Multithreading in PyQt: Best Practices
+- [x] Communicating With Worker QThreads (Signals/Slots, Sharing Data, QMutex)
+- [x] Multithreading in PyQt: Best Practices
