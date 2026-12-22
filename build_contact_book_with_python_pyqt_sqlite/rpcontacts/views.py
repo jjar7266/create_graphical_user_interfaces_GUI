@@ -8,16 +8,27 @@
 
 """This module provides views to manage the contacts table."""
 
+# Import Qt namespace for scoped enums (updated from PyQt5 in the tutorial)
+from PyQt6.QtCore import Qt
+
 # Import core GUI classes from PyQt6 (updated from PyQt5 in the tutorial)
 from PyQt6.QtWidgets import (
     QAbstractItemView, # Base class providing selection behavior enums for item views
+    QDialog,           # Base class for pop-up dialog windows
+    QDialogButtonBox,  # Container for standard dialog buttons (OK, Cancel, etc.)
+    QFormLayout,       # Two-column layout pairing labels with input fields
     QHBoxLayout,       # Arrange child widgets horizontally from left to right
+    QLineEdit,         # Single-line text input widget
     QMainWindow,       # Provides the main application window frame (menus, status bar, central widget)
+    QMessageBox,       # Pop-up modal message/warning dialog
     QPushButton,       # Standard clickable command button widget
     QTableView,        # Model-based table widget used to display database records
     QVBoxLayout,       # Arranges child widgets vertically from top to bottom
     QWidget,           # Base class for all UI objects; used here as the central container
 )
+
+# Import the ContactsModel wrapper to connect SQLite data to the table view
+from .model import ContactsModel
 
 
 class Window(QMainWindow):
@@ -44,13 +55,15 @@ class Window(QMainWindow):
         self.main_layout = QHBoxLayout()
         self.central_widget.setLayout(self.main_layout)
 
-        # Build and arrange all child widgets inside the main window
+        # Instantiate the contacts data model and build the main window GUI
+        self.contactsModel = ContactsModel()
         self.setupUI()
 
     def setupUI(self):
         """Setup the main window's GUI."""
-        # Create the table view widget that will display the contacts list
+        # Create the table view widget and bind it to the QSqlTabelModel instance
         self.table = QTableView()
+        self.table.setModel(self.contactsModel.model)
 
         # Configure the table so clicking any cell selects the entire row
         # PyQt6 requires the full selectionBehavior enum path
@@ -61,8 +74,9 @@ class Window(QMainWindow):
         # Automatically adjust column widths to fit their content
         self.table.resizeColumnsToContents()
 
-        # Create the three action buttons for managing contacts
+        # Create the three action buttons and connect Add... to openAddDialog()
         self.addButton = QPushButton("Add...")
+        self.addButton.clicked.connect(self.openAddDialog)
         self.deleteButton = QPushButton("Delete")
         self.clearAllButton = QPushButton("Clear All")
 
@@ -77,3 +91,89 @@ class Window(QMainWindow):
         self.main_layout.addWidget(self.table)
         self.main_layout.addLayout(layout)
 
+
+    def openAddDialog(self):
+        """Open the Add Contact dialog."""
+        # Instantiate the modal Add Contact dialog with Window as its parent
+        dialog = AddDialog(self)
+
+        # Execute the dialog modally and check if the user clicked Ok (Accepted)
+        # PyQt6 requires the full QDialog.DialogCode enum path
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.contactsModel.addContact(dialog.data)
+            self.table.resizeColumnsToContents()
+
+
+
+class AddDialog(QDialog):
+    """Add Contact dialog."""
+
+    def __init__(self, parent=None):
+        """Initializer."""
+        # Initialize the QDialog parent with an optional parent window
+        super().__init__(parent=parent)
+
+        # Set the dialog window title
+        self.setWindowTitle("Add Contact")
+
+        # Create a vertical layout for the dialog
+        # Named dialog_layout to avoid shadowing QDialog.layout()
+        self.dialog_layout = QVBoxLayout()
+        self.setLayout(self.dialog_layout)
+
+        # Store validated contact data as a list once submitted (None if canceled/invalid)
+        self.data = None
+
+        # Build the dialog's form fields and OK/Cancel buttons
+        self.setupUI()
+
+    def setupUI(self):
+        """Setup the Add Contact dialog's GUI."""
+        # Create single-line text inputs for Name, Job, and Email
+        self.nameField = QLineEdit()
+        self.nameField.setObjectName("Name")
+        self.jobField = QLineEdit()
+        self.jobField.setObjectName("Job")
+        self.emailField = QLineEdit()
+        self.emailField.setObjectName("Email")
+
+        # Arrange the input fields in a two-column form layout
+        layout = QFormLayout()
+        layout.addRow("Name:", self.nameField)
+        layout.addRow("Job:", self.jobField)
+        layout.addRow("Email:", self.emailField)
+        self.dialog_layout.addLayout(layout)
+
+        # Create standard horizontal OK and Cancel buttons and wire their signals
+        # PyQt6 requires full orientation and StandardButton enum paths
+        self.buttonsBox = QDialogButtonBox(self)
+        self.buttonsBox.setOrientation(Qt.Orientation.Horizontal)
+        self.buttonsBox.setStandardButtons(
+            QDialogButtonBox.StandardButton.Ok
+            | QDialogButtonBox.StandardButton.Cancel
+        )
+        self.buttonsBox.accepted.connect(self.accept)
+        self.buttonsBox.rejected.connect(self.reject)
+        self.dialog_layout.addWidget(self.buttonsBox)
+
+
+    def accept(self):
+        """Accept the data provided through the dialog."""
+        # Initialize an empty list to collect each validated field's text
+        self.data = []
+
+        # Validate that every input field contains non-empty text
+        for field in (self.nameField, self.jobField, self.emailField):
+            if not field.text():
+                QMessageBox.critical(
+                    self,
+                    "Error!",
+                    f"You must provide a contact's {field.objectName()}",
+                )
+                self.data = None  # Reset .data so partial input is never stored
+                return
+
+            self.data.append(field.text())
+
+        # Call QDialog.accept() to close the dialog and return QDialog.DialogCode.Accepted
+        super().accept()
