@@ -27,7 +27,7 @@ by Leodanis Pozo Ramos (updated from PyQt5 to PyQt6).
 
 - **PyQt6 Scoped Enums:** Unlike PyQt5, PyQt6 strictly requires explicit enum namespaces (`Class.EnumType.Member`), such as `Qt.AlignmentFlag.AlignCenter` or `QMessageBox.StandardButton.Ok`. `pyuic6` automatically generates scoped enums in compiled UI files, and all hand-written modules in `rprename/` follow the same structure.
 - **Pylance Type Stubs:** Installing `PyQt6-stubs` resolves incomplete type hints in PyQt6's built-in `.pyi` stubs across the workspace without needing `# type: ignore`.
-- **Attribute Name Shadowing:** Avoid naming custom instance attributes after built-in Qt methods (e.g., use `self.worker_thread` instead of `self.thread` so `QObject.thread()` is not shadowed).
+- **Attribute Name Shadowing:** Avoid naming custom instance attributes after built-in Qt methods (e.g., use `self._worker_thread` instead of `self._thread` so `QObject.thread()` is not shadowed).
 
 ## Project Structure
 
@@ -44,5 +44,11 @@ by Leodanis Pozo Ramos (updated from PyQt5 to PyQt6).
 
 - [x] Step 1: Build the Bulk File Rename Tool's GUI
 - [x] Step 2: Create the PyQt Skeleton Application
-- [ ] Step 3: Rename Files With pathlib and PyQt Threads
-- [ ] Step 4: Update the GUI State According to the Renaming Progress
+- [x] Step 3: Rename Files With pathlib and PyQt Threads
+- [x] Step 4: Update the GUI State According to the Renaming Progress
+
+## Phase 2 / Next Steps TODO
+
+- [ ] **Add support for additional file types:** Extend the `FILTERS` constant in `rprename/views.py` to support `.bmp`, `.docx`, `.xlsx`, and other common file extensions.
+- [ ] **Generate date-based or random filename suffixes:** Offer suffix options using Python's `datetime` or `random` modules in addition to consecutive integer numbering.
+- [ ] **Generate a standalone executable:** Package the application with `PyInstaller` so it can be shared and run on Windows without requiring a Python environment.

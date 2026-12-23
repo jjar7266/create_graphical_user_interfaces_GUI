@@ -13,35 +13,47 @@
   <property name="windowTitle">
    <string>RP Renamer</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
+  <layout class="QGridLayout" name="gridLayout" rowstretch="0,0,1,0,0,0">
+   <item row="0" column="0" colspan="3">
     <widget class="QLabel" name="label">
      <property name="text">
       <string>Last Source Directory:</string>
      </property>
     </widget>
    </item>
-   <item row="0" column="1">
+   <item row="1" column="0" colspan="2">
     <widget class="QLineEdit" name="dirEdit">
      <property name="readOnly">
       <bool>true</bool>
      </property>
     </widget>
    </item>
-   <item row="0" column="2">
+   <item row="1" column="2">
     <widget class="QPushButton" name="loadFilesButton">
      <property name="text">
       <string>&amp;Load Files</string>
      </property>
     </widget>
    </item>
-   <item row="1" column="0" colspan="3">
+   <item row="2" column="0" colspan="3">
     <widget class="QSplitter" name="splitter">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>
      <widget class="QWidget" name="layoutWidget">
       <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
        <item>
         <widget class="QLabel" name="label_2">
          <property name="font">
@@ -59,8 +71,20 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="layoutWidget">
+     <widget class="QWidget" name="layoutWidget1">
       <layout class="QVBoxLayout" name="verticalLayout_2">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
        <item>
         <widget class="QLabel" name="label_3">
          <property name="font">
@@ -80,51 +104,48 @@
      </widget>
     </widget>
    </item>
-   <item row="3" column="0">
-    <widget class="QLineEdit" name="prefixEdit">
-     <property name="placeholderText">
-      <string>Rename your files to...</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="1">
-    <widget class="QLabel" name="extensionLabel">
-     <property name="text">
-      <string>*.jpg</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="2">
-    <widget class="QPushButton" name="renameFilesButton">
-     <property name="text">
-      <string>&amp;Rename</string>
-     </property>
-    </widget>
-   </item>
-   <item row="4" column="1">
-    <widget class="QProgressBar" name="progressBar">
-     <property name="value">
-      <number>0</number>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="0">
+   <item row="3" column="0" colspan="3">
     <widget class="QLabel" name="label_4">
      <property name="text">
       <string>Filename Prefix:</string>
      </property>
     </widget>
    </item>
+   <item row="4" column="0">
+    <widget class="QLineEdit" name="prefixEdit">
+     <property name="placeholderText">
+      <string>Rename your files to...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QLabel" name="extensionLabel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="text">
+      <string>*.jpg</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="2">
+    <widget class="QPushButton" name="renameFilesButton">
+     <property name="text">
+      <string>&amp;Rename</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0" colspan="3">
+    <widget class="QProgressBar" name="progressBar">
+     <property name="value">
+      <number>0</number>
+     </property>
+    </widget>
+   </item>
   </layout>
-  <zorder>splitter</zorder>
-  <zorder>label</zorder>
-  <zorder>dirEdit</zorder>
-  <zorder>loadFilesButton</zorder>
-  <zorder>label_4</zorder>
-  <zorder>prefixEdit</zorder>
-  <zorder>extensionLabel</zorder>
-  <zorder>renameFilesButton</zorder>
-  <zorder>progressBar</zorder>
  </widget>
  <resources/>
  <connections/>
