@@ -68,3 +68,38 @@ class ContactsModel:
         # Commit all pending row changes to the SQLite database and reload the refreshed data
         self.model.submitAll()
         self.model.select()
+
+
+    def deleteContact(self, row):
+        """Remove a contact from the database."""
+        # Remove the selected row index from the table model
+        self.model.removeRow(row)
+
+        # Commit the deletion to the SQLite database and reload the refreshed data
+        self.model.submitAll()
+        self.model.select()
+
+
+    def clearContacts(self):
+        """Remove all contacts in the database."""
+        # Switch temporarily to OnManualSubmit so all row deletions batch into one transaction
+        # PyQt6 requires the full EditStrategy enum path
+        self.model.setEditStrategy(
+            QSqlTableModel.EditStrategy.OnManualSubmit
+        )
+
+        # Remove every row starting from index 0 up to the current row count
+        self.model.removeRows(0, self.model.rowCount())
+
+        # Commit all pending deletions to SqLite at once
+        self.model.submitAll()
+
+        # Restore OnFieldChange edit strategy for live inline cell editing
+        self.model.setEditStrategy(
+            QSqlTableModel.EditStrategy.OnFieldChange
+        )
+
+        # Reload the empty table state into the model
+        self.model.select()
+
+        

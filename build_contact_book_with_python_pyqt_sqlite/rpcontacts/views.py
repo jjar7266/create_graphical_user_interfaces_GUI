@@ -78,7 +78,9 @@ class Window(QMainWindow):
         self.addButton = QPushButton("Add...")
         self.addButton.clicked.connect(self.openAddDialog)
         self.deleteButton = QPushButton("Delete")
+        self.deleteButton.clicked.connect(self.deleteContact)
         self.clearAllButton = QPushButton("Clear All")
+        self.clearAllButton.clicked.connect(self.clearContacts)
 
         # Create a vertical layout to stack the buttons on the right side
         layout = QVBoxLayout()
@@ -103,6 +105,44 @@ class Window(QMainWindow):
             self.contactsModel.addContact(dialog.data)
             self.table.resizeColumnsToContents()
 
+
+    def deleteContact(self):
+        """Delete the selected contact from the database."""
+        # Get the 0-based index of the currently selected row in the table view
+        row = self.table.currentIndex().row()
+
+        # Exit early if no row is selected (or the table is empty, where row() returns -1)
+        if row < 0:
+            return
+
+        # Display a modal warning dialog asking the user to confirm single-row deletion
+        # PyQt6 requires the full QMessageBox.StandardButton enum path
+        messageBox = QMessageBox.warning(
+            self,
+            "Warning!",
+            "Do you want to remove the selected contact?",
+            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
+        )
+
+        # Remove the selected contact row only if the user confirmed with Ok
+        if messageBox == QMessageBox.StandardButton.Ok:
+            self.contactsModel.deleteContact(row)
+
+
+    def clearContacts(self):
+        """Remove all contacts from the database."""
+        # Display a modal warning dialog asking the user to confirm wiping all contacts
+        # PyQt6 requires the full QMessageBox.StandardButton enum path
+        messageBox = QMessageBox.warning(
+            self,
+            "Warning!",
+            "Do you want to remove all your contacts?",
+            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
+        )
+
+        # Wipe all contacts from the database only if the user confirmed with Ok
+        if messageBox == QMessageBox.StandardButton.Ok:
+            self.contactsModel.clearContacts()
 
 
 class AddDialog(QDialog):
