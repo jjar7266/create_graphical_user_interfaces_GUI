@@ -14,7 +14,7 @@ from typing import Any
 # Import eyeD3 for reading and updating MP3 ID3 metadata tags
 import eyed3
 
-# Import glob for matching MP3 files inside a slected folder
+# Import glob for matching MP3 files inside a selected folder
 import glob
 
 # Import the wxPython GUI toolkit
@@ -25,14 +25,15 @@ eyed3.log.setLevel("ERROR")
 
 
 class EditDialog(wx.Dialog):
-    """
-    Modal dialog allowing the user to edit Artist, Album, and Title ID3 tags.
-    """
+    """Modal dialog allowing the user to edit Artist, Album, and Title ID3 tags."""
 
     def __init__(self, mp3):
         """Initialize the tag editor dialog pre-populated with current MP3 metadata."""
+        # Annotate the eyeD3 tag object so Pylance resolves attributes cleanly
+        tag: Any = mp3.tag
+
         # Build a dynamic window title using the track's current title
-        title = f'Editing "{mp3.tag.title or ""}"'
+        title = f'Editing "{tag.title or ""}"'
         super().__init__(parent=None, title=title)
 
         # Store the loaded eyeD3 AudioFile reference
@@ -42,24 +43,14 @@ class EditDialog(wx.Dialog):
         self.main_sizer = wx.BoxSizer(wx.VERTICAL)
 
         # Create labeled text inputs pre-populated with existing Artist, Album, and Title tags
-        self.artist = wx.TextCtrl(self, value=self.mp3.tag.artist or "")
+        self.artist = wx.TextCtrl(self, value=tag.artist or "")
         self.add_widgets("Artist", self.artist)
 
-        self.album = wx.TextCtrl(self, value=self.mp3.tag.album or "")
+        self.album = wx.TextCtrl(self, value=tag.album or "")
         self.add_widgets("Album", self.album)
 
-        self.title = wx.TextCtrl(self, value=self.mp3.tag.title or "")
+        self.title = wx.TextCtrl(self, value=tag.title or "")
         self.add_widgets("Title", self.title)
-
-        # Annotate the tag object so Pylance resolves getBestDate() without warnings
-        tag: Any = self.mp3.tag
-
-        # Extract the current release year string if a date tag exists
-        best_date = tag.getBestDate()
-        current_year = str(best_date.year) if best_date else ""
-
-        self.year = wx.TextCtrl(self, value=current_year)
-        self.add_widgets("Year", self.year)
 
         # Create a horizontal sizer for the Save and Cancel buttons
         btn_sizer = wx.BoxSizer()
@@ -73,9 +64,7 @@ class EditDialog(wx.Dialog):
         self.SetSizer(self.main_sizer)
 
     def add_widgets(self, label_text, text_ctrl):
-        """
-        Add a horizontal row pairing a fixed-width StaticText label with a TextCtrl.
-        """
+        """Add a horizontal row pairing a fixed-width StaticText label with a TextCtrl."""
         row_sizer = wx.BoxSizer(wx.HORIZONTAL)
         label = wx.StaticText(self, label=label_text, size=(50, -1))
         row_sizer.Add(label, 0, wx.ALL, 5)
@@ -83,31 +72,20 @@ class EditDialog(wx.Dialog):
         self.main_sizer.Add(row_sizer, 0, wx.EXPAND)
 
     def on_save(self, event):
-        """
-        Write updated tag values back to the MP3 file on disk and close the dialog.
-        """
-        self.mp3.tag.artist = self.artist.GetValue()
-        self.mp3.tag.album = self.album.GetValue()
-        self.mp3.tag.title = self.title.GetValue()
-
-        # Save a valid integer year to recording_date if entered
-        year_text = self.year.GetValue().strip()
-        if year_text.isdigit():
-            self.mp3.tag.recording_date = int(year_text)
-
-        self.mp3.tag.save()
+        """Write updated tag values back to the MP3 file on disk and close the dialog."""
+        tag: Any = self.mp3.tag
+        tag.artist = self.artist.GetValue()
+        tag.album = self.album.GetValue()
+        tag.title = self.title.GetValue()
+        tag.save()
         self.Close()
 
 
 class Mp3Panel(wx.Panel):
-    """
-    Main panel displaying MP3 tags in a ListCtrl and an Edit button.
-    """
+    """Main panel displaying MP3 tags in a ListCtrl and an Edit button."""
 
     def __init__(self, parent):
-        """
-        Initialize the panel layout, ListCtrl columns, and Edit button.
-        """
+        """Initialize the panel layout, ListCtrl columns, and Edit button."""
         # Initialize the wx.Panel parent class
         super().__init__(parent)
 
@@ -131,7 +109,6 @@ class Mp3Panel(wx.Panel):
         self.list_ctrl.InsertColumn(0, "Artist", width=140)
         self.list_ctrl.InsertColumn(1, "Album", width=140)
         self.list_ctrl.InsertColumn(2, "Title", width=200)
-        self.list_ctrl.InsertColumn(3, "Year", width=80)
         main_sizer.Add(self.list_ctrl, 0, wx.ALL | wx.EXPAND, 5)
 
         # Create the Edit button, bind its click event, and center it below the list
@@ -143,9 +120,7 @@ class Mp3Panel(wx.Panel):
         self.SetSizer(main_sizer)
 
     def on_edit(self, event):
-        """
-        Open EditDialog for the currently selected row and refresh the listin.
-        """
+        """Open EditDialog for the currently selected row and refresh the listing."""
         selection = self.list_ctrl.GetFocusedItem()
         if selection >= 0:
             mp3 = self.row_obj_dict[selection]
@@ -155,9 +130,7 @@ class Mp3Panel(wx.Panel):
             dlg.Destroy()
 
     def update_mp3_listing(self, folder_path):
-        """
-        Scan folder_path for MP3 files, load ID3 tags via eyeD3, and populate ListCtrl.
-        """
+        """Scan folder_path for MP3 files, load ID3 tags via eyeD3, and populate ListCtrl."""
         self.current_folder_path = folder_path
         self.list_ctrl.ClearAll()
         self.row_obj_dict.clear()
@@ -166,7 +139,6 @@ class Mp3Panel(wx.Panel):
         self.list_ctrl.InsertColumn(0, "Artist", width=140)
         self.list_ctrl.InsertColumn(1, "Album", width=140)
         self.list_ctrl.InsertColumn(2, "Title", width=200)
-        self.list_ctrl.InsertColumn(3, "Year", width=80)
 
         # Find all .mp3 files in the selected directory
         mp3s = glob.glob(folder_path + "/*.mp3")
@@ -179,20 +151,13 @@ class Mp3Panel(wx.Panel):
                 continue
             if mp3_object.tag is None:
                 mp3_object.initTag()
-            assert mp3_object.tag is not None
 
-            # Annotate the tag object so Pylance resolves getBestDate() without warnings
             tag: Any = mp3_object.tag
 
-            # Extract the release year from eyeD3's best date if available
-            best_date = tag.getBestDate()
-            year = str(best_date.year) if best_date else ""
-
             # Insert row index + Artist in col 0, then populate Album and Title columns
-            self.list_ctrl.InsertItem(index, mp3_object.tag.artist or "")
-            self.list_ctrl.SetItem(index, 1, mp3_object.tag.album or "")
-            self.list_ctrl.SetItem(index, 2, mp3_object.tag.title or "")
-            self.list_ctrl.SetItem(index, 3, year)
+            self.list_ctrl.InsertItem(index, tag.artist or "")
+            self.list_ctrl.SetItem(index, 1, tag.album or "")
+            self.list_ctrl.SetItem(index, 2, tag.title or "")
 
             mp3_objects.append(mp3_object)
             self.row_obj_dict[index] = mp3_object
@@ -200,14 +165,10 @@ class Mp3Panel(wx.Panel):
 
 
 class Mp3Frame(wx.Frame):
-    """
-    Top-level main window hosting the Mp3Panel and File menu bar.
-    """
+    """Top-level main window hosting the Mp3Panel and File menu bar."""
 
     def __init__(self):
-        """
-        Initialize the main application frame, panel, and menu bar.
-        """
+        """Initialize the main application frame, panel, and menu bar."""
         # Call the wx.Frame parent initializer with the window title
         super().__init__(parent=None, title="MP3 Tag Editor")
 
@@ -221,9 +182,7 @@ class Mp3Frame(wx.Frame):
         self.Show()
 
     def create_menu(self):
-        """
-        Create the top menu bar with File -> Open Folder.
-        """
+        """Create the top menu bar with File -> Open Folder."""
         # Initialize the menu bar and the File dropdown menu
         menu_bar = wx.MenuBar()
         file_menu = wx.Menu()
@@ -249,9 +208,7 @@ class Mp3Frame(wx.Frame):
         self.SetMenuBar(menu_bar)
 
     def on_open_folder(self, event):
-        """
-        Open a modal directory picker and pass the selected path to Mp3Panel.
-        """
+        """Open a modal directory picker and pass the selected path to Mp3Panel."""
         title = "Choose a directory:"
         dlg = wx.DirDialog(self, title, style=wx.DD_DEFAULT_STYLE)
 
@@ -272,4 +229,3 @@ if __name__ == "__main__":
 
     # Start the main event loop
     app.MainLoop()
-
