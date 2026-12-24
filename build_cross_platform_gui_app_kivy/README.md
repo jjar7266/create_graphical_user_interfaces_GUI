@@ -28,6 +28,8 @@ Practice project and code examples for the Real Python video course
 - `hello_world.py` - Basic Kivy `App` displaying a scaled `Label` widget
 - `display_image.py` - Displaying a local image asset using `Image` and `pathlib`
 - `multiple_buttons.py` - Horizontal `BoxLayout` with randomized RGBA buttons and `.bind()` events
+- `kv_example.py` - Minimal `ButtonApp` demonstrating automatic `.kv` file loading
+- `button.kv` - KV language layout and event rules paired with `kv_example.py`
 
 ## Course Progress
 
@@ -38,5 +40,5 @@ Practice project and code examples for the Real Python video course
 - [x] Lesson 5: Displaying Images
 - [x] Lesson 6: Laying Out the UI
 - [x] Lesson 7: Adding Events (and Coding Exercise 1)
-- [ ] Lesson 8: Using the KV Language
+- [x] Lesson 8: Using the KV Language
 - [ ] Lesson 9–14: Building the Kivy Calculator App & Wrap-Up

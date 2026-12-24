@@ -1,0 +1,21 @@
+# =============================================================
+# https://realpython.com
+# Course: Build Cross-Platform GUI Apps With Kivy
+# Instructor: Darren Jones  (1/03/2023)
+# Coded by: Jose "Joe" Ruiz (12/2026)
+# button.kv
+# =============================================================
+
+# Target every Button widget rule in the app (enclosed in angle brackets)
+<Button>:
+    # Set the button's display label without writing it in Python
+    text: 'Press me'
+
+    # Set size_hint to 50% of parent width and 50% of parent height
+    size_hint: (.5, .5)
+
+    # Center the button inside the window using proportional coordinates
+    pos_hint: {'center_x': .5, 'center_y': .5}
+
+    # Call the on_press_button() method on the running App instance ("app")
+    on_press: app.on_press_button()
