@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local session progress notes
+save_point.md
+
+# OS & editor files
+.DS_Store
+Thumbs.db
