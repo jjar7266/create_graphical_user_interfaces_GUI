@@ -21,9 +21,12 @@ by Mike Driscoll.
 
 ## Project Structure
 
-- `hello_wx.py` - Step 1 skeleton app using `wx.Frame`, `wx.Panel`, and absolute widget positioning
+- `01_hello_wx.py` - Step 1 skeleton app using `wx.Frame`, `wx.Panel`, and absolute widget positioning
 - `02_widgets_and_sizer.py` - Dynamic layout with `wx.TextCtrl`, `wx.Button`, and vertical `wx.BoxSizer`
 - `03_adding_events.py` - Interactive button click handling with `wx.EVT_BUTTON` and `.GetValue()`
+- `mp3_tag_editor_01.py` - MP3 Tag Editor (Part 1): `Mp3Panel` and `Mp3Frame` UI skeleton with report-style `wx.ListCtrl`
+- `mp3_tag_editor_02.py` - MP3 Tag Editor (Part 2): Added `File -> Open Folder` menu bar and `wx.DirDialog`
+- `mp3_tag_editor_03.py` - MP3 Tag Editor (Part 3): Complete ID3 metadata viewer and editor (`Artist`, `Album`, `Title`, `Year`) using `eyeD3` and modal `EditDialog`
 - `README.md` - Project setup, structure, and tutorial progress
 - `.gitignore` - Excludes `.venv/`, `__pycache__/`, and `save_point.md`
 - `save_point.md` - Local learning progress and session notes (excluded from Git tracking)
@@ -31,7 +34,7 @@ by Mike Driscoll.
 ## Tutorial Progress
 
 - [x] Installing wxPython (`4.4.0`)
-- [x] Creating a Skeleton Application (`hello_wx.py`)
+- [x] Creating a Skeleton Application (`01_hello_wx.py`)
 - [x] Working With Widgets & Sizers (`02_widgets_and_sizer.py`)
 - [x] Adding Events (`03_adding_events.py`)
-- [ ] Creating a Working Application (MP3 Tag Editor)
+- [x] Creating a Working Application: MP3 Tag Editor (`mp3_tag_editor_01.py` – `mp3_tag_editor_03.py`)
