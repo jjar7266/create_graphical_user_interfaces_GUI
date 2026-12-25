@@ -6,8 +6,6 @@
   <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174">
 </a>
 
----
-
 📚 Courses and Projects
 
 ✅ Completed
@@ -19,6 +17,7 @@
 - Python and PyQt: Creating Menus, Toolbars, and Status Bars
 - Handling SQL Databases With PyQt: The Basics
 - Qt Designer and Python: Build Your GUI Applications Faster
+- Build Cross-Platform GUI Apps With Kivy
 
 🚧 In Progress
 
@@ -35,6 +34,7 @@ they are completed.
 
     Create_Graphical_User_Interfaces_GUI/
     │
+    ├── build_cross_platform_gui_apps_with_kivy/       # Kivy widgets, layouts, KV language & calculator app
     ├── build_gui_calculator_pyqt_python/              # Placeholder linking to external repo
     ├── build_tic_tac_toe_python_tkinter/              # Placeholder linking to external repo
     ├── building_python_gui_app_tk/                    # Tkinter GUI fundamentals & mini-apps
@@ -52,10 +52,10 @@ they are completed.
 
 This repository is focused on:
 
-- Desktop GUI architecture and design
-- GUI development with Tkinter and PyQt
-- PyQt layout management and interface organization
-- Widgets, layout managers, and styling
+- Desktop and cross-platform GUI architecture and design
+- GUI development with Tkinter, PyQt, and Kivy
+- PyQt and Kivy layout management and interface organization
+- Widgets, layout managers, KV language, and styling
 - Event-driven programming and callbacks
 - Object-Oriented Programming (OOP) for user interfaces
 - User input validation and dialog handling
