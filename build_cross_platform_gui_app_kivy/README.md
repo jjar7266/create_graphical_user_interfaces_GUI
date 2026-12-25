@@ -3,6 +3,8 @@
 Practice project and code examples for the Real Python video course
 *Build Cross-Platform GUI Apps With Kivy* by Darren Jones (14 Lessons).
 
+> **Note:** Packaging lessons (Windows, macOS, Linux, Android, and iOS) were followed along for reference only—no standalone platform installers or mobile packages are built in this repository.
+
 ## Setup (Windows / PowerShell + uv)
 
 1. Create and activate the virtual environment:
@@ -24,12 +26,13 @@ Practice project and code examples for the Real Python video course
 - `.gitignore` - Excludes `.venv/`, `__pycache__/`, and `save_point.md`
 - `save_point.md` - Local learning progress and session notes (excluded from Git tracking)
 - `images/` - Image assets used in Kivy widget examples (`real_python.png`)
-- `Exercises/` - Course coding exercises (`01_coding_exercise.py`)
+- `Exercises/` - Course coding exercises (`01_coding_exercise.py`, `02_coding_exercise.py`)
 - `hello_world.py` - Basic Kivy `App` displaying a scaled `Label` widget
 - `display_image.py` - Displaying a local image asset using `Image` and `pathlib`
 - `multiple_buttons.py` - Horizontal `BoxLayout` with randomized RGBA buttons and `.bind()` events
 - `kv_example.py` - Minimal `ButtonApp` demonstrating automatic `.kv` file loading
 - `button.kv` - KV language layout and event rules paired with `kv_example.py`
+- `calculator.py` - Full Kivy calculator app with color-coded high-visibility operator buttons
 
 ## Course Progress
 
@@ -41,4 +44,5 @@ Practice project and code examples for the Real Python video course
 - [x] Lesson 6: Laying Out the UI
 - [x] Lesson 7: Adding Events (and Coding Exercise 1)
 - [x] Lesson 8: Using the KV Language
-- [ ] Lesson 9–14: Building the Kivy Calculator App & Wrap-Up
+- [x] Calculator App & Coding Exercise 2 (`calculator.py`, `02_coding_exercise.py`)
+- [x] Packaging & Wrap-Up Lessons (Followed along only — no packaging builds)
